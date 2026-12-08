@@ -228,7 +228,7 @@ export const projects: Project[] = [
     category: "Narrative",
     year: "2024",
     role: ["Art Direction", "3D"],
-    hero: "https://images.squarespace-cdn.com/content/v1/60719cfcf95b952de10a8f8b/6fe90b86-b59c-493f-8d00-8908994e67c9/Untitled+Project_1110_MtFloret_ProRes4444_01_2024-11-06_16.26.15.png",
+    hero: "/images/MountFloret_14_ClosingType_2024-10-11_17.12.02.png",
     gallery: [
       "https://images.squarespace-cdn.com/content/v1/60719cfcf95b952de10a8f8b/6fe90b86-b59c-493f-8d00-8908994e67c9/Untitled+Project_1110_MtFloret_ProRes4444_01_2024-11-06_16.26.15.png",
       "https://images.squarespace-cdn.com/content/v1/60719cfcf95b952de10a8f8b/f833386b-7228-44a9-9642-4a9ea3305a7d/Untitled+Project_1110_MtFloret_ProRes4444_01_2024-11-06_16.23.37.png",
