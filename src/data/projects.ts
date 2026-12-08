@@ -29,6 +29,8 @@ export type Project = {
   galleryFirst?: boolean;
   /** Teaser tile: shown on the work grid without a link, with "Coming soon" on hover */
   comingSoon?: boolean;
+  /** Project name for the SEO title, when the client name is already part of `title` */
+  seoName?: string;
 };
 
 export const projects: Project[] = [
@@ -71,6 +73,7 @@ export const projects: Project[] = [
   {
     slug: "sk2f",
     title: "SKII Festive",
+    seoName: "Festive",
     client: "SK-II",
     discipline: "3D",
     category: "Campaign",
@@ -106,6 +109,7 @@ export const projects: Project[] = [
   {
     slug: "microsoft",
     title: "Microsoft AI",
+    seoName: "AI",
     client: "Microsoft",
     discipline: "3D",
     category: "R&D",
@@ -145,6 +149,7 @@ export const projects: Project[] = [
   {
     slug: "sk2",
     title: "SKII Kokeshi",
+    seoName: "Kokeshi",
     client: "SK-II",
     discipline: "3D",
     category: "Campaign",
@@ -170,6 +175,7 @@ export const projects: Project[] = [
   {
     slug: "sk2-prints",
     title: "SK-II Prints",
+    seoName: "Prints",
     client: "SK-II",
     discipline: "3D",
     category: "Print",
@@ -192,6 +198,7 @@ export const projects: Project[] = [
   {
     slug: "lamer",
     title: "La Mer — Year of the Horse",
+    seoName: "Year of the Horse",
     client: "La Mer",
     discipline: "3D",
     category: "Previz",
@@ -215,6 +222,7 @@ export const projects: Project[] = [
   {
     slug: "floret",
     title: "Mount Floret",
+    seoName: "Mount Floret",
     client: "Dropframe",
     discipline: "3D",
     category: "Narrative",

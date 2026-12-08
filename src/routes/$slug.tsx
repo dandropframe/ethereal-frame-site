@@ -2,6 +2,17 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ProjectTile } from "@/components/ProjectTile";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { getProject, getRelated, type Project } from "@/data/projects";
+import { canonicalUrl } from "@/lib/site";
+
+/** "[Client] [Project] — 3D & Motion | Dan Ulv", without doubling a client-name project. */
+function projectSeoTitle(project: Project) {
+  const name = project.seoName ?? project.title;
+  const label =
+    name.toLowerCase() === project.client.toLowerCase()
+      ? project.client
+      : `${project.client} ${name}`;
+  return `${label} — 3D & Motion | Dan Ulv`;
+}
 
 export const Route = createFileRoute("/$slug")({
   loader: ({ params }): Project => {
@@ -9,24 +20,29 @@ export const Route = createFileRoute("/$slug")({
     if (!project || project.discipline !== "3D" || project.comingSoon) throw notFound();
     return project;
   },
-  head: ({ loaderData: project }) => ({
-    meta: project
-      ? [
-          { title: `${project.title} — Dan Ulv` },
-          { name: "description", content: project.summary },
-          { property: "og:title", content: `${project.title} — Dan Ulv` },
-          { property: "og:description", content: project.summary },
-          { property: "og:type", content: "website" },
-          { name: "twitter:card", content: "summary_large_image" },
-          { name: "twitter:title", content: `${project.title} — Dan Ulv` },
-          { name: "twitter:description", content: project.summary },
-          ...(project.hero.startsWith("https://") ? [
-            { property: "og:image", content: project.hero },
-            { name: "twitter:image", content: project.hero },
-          ] : []),
-        ]
-      : [{ title: "Project not found — Dan Ulv" }],
-  }),
+  head: ({ loaderData: project }) => {
+    if (!project) return { meta: [{ title: "Project not found — Dan Ulv" }] };
+    const title = projectSeoTitle(project);
+    return {
+      links: [{ rel: "canonical", href: canonicalUrl(`/${project.slug}`) }],
+      meta: [
+        { title },
+        { name: "description", content: project.summary },
+        { property: "og:title", content: title },
+        { property: "og:description", content: project.summary },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: project.summary },
+        ...(project.hero.startsWith("https://")
+          ? [
+              { property: "og:image", content: project.hero },
+              { name: "twitter:image", content: project.hero },
+            ]
+          : []),
+      ],
+    };
+  },
   component: ThreeDProject,
 });
 

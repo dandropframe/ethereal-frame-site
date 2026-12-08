@@ -3,9 +3,11 @@ import { useCallback, useState } from "react";
 import { MediaLightbox } from "@/components/MediaLightbox";
 import { ProjectTile } from "@/components/ProjectTile";
 import { playground } from "@/data/playground";
+import { canonicalUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/playground")({
   head: () => ({
+    links: [{ rel: "canonical", href: canonicalUrl("/playground") }],
     meta: [
       { title: "Playground — Dan Ulv" },
       {

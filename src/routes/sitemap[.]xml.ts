@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { projects } from "@/data/projects";
 
-const BASE_URL = "https://ethereal-frame-site.lovable.app";
+const BASE_URL = "https://www.danulv.com";
 
 interface SitemapEntry {
   path: string;
@@ -14,19 +13,28 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        // Only indexable pages — /pneuma is a teaser tile that returns 404.
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/film", changefreq: "weekly", priority: "0.8" },
-          { path: "/ai", changefreq: "weekly", priority: "0.8" },
           { path: "/about", changefreq: "monthly", priority: "0.6" },
           { path: "/playground", changefreq: "monthly", priority: "0.6" },
-          ...projects
-            .filter((project) => project.discipline === "3D")
-            .map((project): SitemapEntry => ({
-              path: `/${project.slug}`,
+          ...[
+            "afterlife",
+            "sk2f",
+            "microsoft",
+            "sk2",
+            "sk2-prints",
+            "floret",
+            "lamer",
+            "nike",
+            "espn",
+          ].map(
+            (slug): SitemapEntry => ({
+              path: `/${slug}`,
               changefreq: "monthly",
               priority: "0.7",
-            })),
+            }),
+          ),
         ];
 
         const urls = entries.map((e) =>
