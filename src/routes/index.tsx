@@ -5,14 +5,24 @@ import { ShowreelDropdown } from "@/components/ShowreelDropdown";
 import { ProjectTile } from "@/components/ProjectTile";
 import { projects } from "@/data/projects";
 import { ServicesList } from "@/components/ServicesList";
+import { canonicalUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "canonical", href: canonicalUrl("/") }],
     meta: [
-      { title: "Dan Ulv — Art Direction & 3D Motion" },
-      { name: "description", content: "Dan Ulv directs, designs, and builds ideas from concept to final frame — creative direction, 3D, motion design, and GenAI." },
-      { property: "og:title", content: "Dan Ulv — Art Direction & 3D Motion" },
-      { property: "og:description", content: "Creative direction, 3D, motion design, and GenAI — from concept to final frame." },
+      { title: "Dan Ulv — 3D Art Director & Motion Designer, Berlin" },
+      {
+        name: "description",
+        content:
+          "Berlin-based Dan Ulv directs, designs, and builds ideas from concept to final frame — creative direction, 3D, motion design, and GenAI.",
+      },
+      { property: "og:title", content: "Dan Ulv — 3D Art Director & Motion Designer, Berlin" },
+      {
+        property: "og:description",
+        content:
+          "Berlin-based creative direction, 3D, motion design, and GenAI — from concept to final frame.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: HERO },
@@ -137,7 +147,6 @@ function Info() {
             Where technology, products, culture, and human experience become immersive worlds.
           </div>
         </div>
-
       </section>
 
       <Services />

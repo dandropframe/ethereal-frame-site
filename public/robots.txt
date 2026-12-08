@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ethereal-frame-site.lovable.app/sitemap.xml
+Sitemap: https://www.danulv.com/sitemap.xml

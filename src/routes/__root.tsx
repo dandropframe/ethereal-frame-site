@@ -15,8 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SmoothScroll } from "../components/SmoothScroll";
 import { SiteNav } from "../components/SiteNav";
 import { SiteFooter } from "../components/SiteFooter";
-
-const SITE_URL = "https://ethereal-frame-site.lovable.app";
+import { PERSON_SCHEMA, SITE_URL } from "../lib/site";
 const SITE_DESCRIPTION =
   "Dan Ulv — Art Director for global brands. Creative Direction, Product Visualisation, Motion Graphics, Previz, GenAI, and Environment Design.";
 
@@ -135,13 +134,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@graph": [
             {
-              "@type": "Person",
-              "@id": `${SITE_URL}/#person`,
-              name: "Dan Ulv",
-              alternateName: "DAN ULV",
-              jobTitle: "Art Director",
-              email: "info@danulv.com",
-              url: SITE_URL,
+              ...PERSON_SCHEMA,
               description: SITE_DESCRIPTION,
               knowsAbout: [
                 "Creative Direction",

@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-const SITE_URL = "https://ethereal-frame-site.lovable.app";
+import { canonicalUrl, PERSON_SCHEMA, SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
+    links: [{ rel: "canonical", href: canonicalUrl("/about") }],
     meta: [
       { title: "About — Dan Ulv" },
       {
         name: "description",
         content:
-          "Dan Ulv — Art Director specialising in 3D and motion for fashion, cosmetics, and technology brands. From concept to final frame.",
+          "Dan Ulv — Berlin-based Art Director specialising in 3D and motion for fashion, cosmetics, and technology brands. From concept to final frame.",
       },
       { property: "og:title", content: "About — Dan Ulv" },
       { property: "og:type", content: "website" },
@@ -25,15 +26,9 @@ export const Route = createFileRoute("/about")({
           name: "About — Dan Ulv",
           about: { "@id": `${SITE_URL}/#person` },
           mainEntity: {
-            "@type": "Person",
-            "@id": `${SITE_URL}/#person`,
-            name: profile.name,
-            alternateName: "DAN ULV",
-            jobTitle: profile.role,
+            ...PERSON_SCHEMA,
             image: profile.image,
             description: profile.bio,
-            email: "info@danulv.com",
-            url: SITE_URL,
           },
         }),
       },
@@ -65,9 +60,10 @@ function About() {
         <div className="col-span-12 md:col-span-4 text-eyebrow">My Practice</div>
         <div className="col-span-12 md:col-span-8 space-y-6 text-lg leading-relaxed">
           <p>
-            I’m Dan Ulv, an Art Director with 12+ years of experience working across technology,
-            cosmetics, sports, and beyond. I design and build digital imagery, motion graphics, and
-            immersive worlds for global brands — all driven by a strong narrative foundation.
+            I’m Dan Ulv, a Berlin-based Art Director with 12+ years of experience working across
+            technology, cosmetics, sports, and beyond. I design and build digital imagery, motion
+            graphics, and immersive worlds for global brands — all driven by a strong narrative
+            foundation.
           </p>
           <p className="text-muted-foreground">
             Rooted in the craft of 3D and motion, I shape composition, lighting, materials, and

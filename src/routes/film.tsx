@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectTile } from "@/components/ProjectTile";
 import { projects, type Project } from "@/data/projects";
+import { canonicalUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/film")({
   head: () => ({
+    links: [{ rel: "canonical", href: canonicalUrl("/film") }],
     meta: [
       { title: "Film — Dan Ulv" },
       {
