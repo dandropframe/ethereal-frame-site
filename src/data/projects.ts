@@ -27,9 +27,26 @@ export type Project = {
   videoPair?: string[];
   /** Show the gallery above the description segment instead of below credits */
   galleryFirst?: boolean;
+  /** Teaser tile: shown on the work grid without a link, with "Coming soon" on hover */
+  comingSoon?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "pneuma",
+    title: "PNEUMA",
+    client: "Dropframe",
+    discipline: "3D",
+    category: "Experimental",
+    year: "2026",
+    role: ["Coming soon"],
+    hero: "/images/pneuma-poster.webp",
+    video: "/images/pneuma-loop.mp4",
+    comingSoon: true,
+    gallery: [],
+    summary: "Coming soon.",
+    body: "Coming soon.",
+  },
   {
     slug: "afterlife",
     title: "Afterlife",
@@ -597,5 +614,7 @@ export function getProject(slug: string) {
 }
 
 export function getRelated(slug: string, discipline: Project["discipline"]) {
-  return projects.filter((p) => p.slug !== slug && p.discipline === discipline).slice(0, 3);
+  return projects
+    .filter((p) => p.slug !== slug && p.discipline === discipline && !p.comingSoon)
+    .slice(0, 3);
 }
