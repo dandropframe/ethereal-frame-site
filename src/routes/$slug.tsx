@@ -6,7 +6,7 @@ import { getProject, getRelated, type Project } from "@/data/projects";
 export const Route = createFileRoute("/$slug")({
   loader: ({ params }): Project => {
     const project = getProject(params.slug);
-    if (!project || project.discipline !== "3D") throw notFound();
+    if (!project || project.discipline !== "3D" || project.comingSoon) throw notFound();
     return project;
   },
   head: ({ loaderData: project }) => ({

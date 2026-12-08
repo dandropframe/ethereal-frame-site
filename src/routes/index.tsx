@@ -153,24 +153,34 @@ function Info() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-          {threeDProjects.map((project, index) => (
-            <div key={project.slug} className={index % 3 === 1 ? "md:mt-16" : ""}>
-              <Link
-                to="/$slug"
-                params={{ slug: project.slug }}
-                className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-              >
-                <ProjectTile
-                  image={project.hero}
-                  video={project.video}
-                  title={project.title}
-                  meta={project.category}
-                  aspect="aspect-[16/10]"
-                  imagePosition={project.imagePosition}
-                />
-              </Link>
-            </div>
-          ))}
+          {threeDProjects.map((project, index) => {
+            const tile = (
+              <ProjectTile
+                image={project.hero}
+                video={project.video}
+                title={project.title}
+                meta={project.category}
+                aspect="aspect-[16/10]"
+                imagePosition={project.imagePosition}
+                comingSoon={project.comingSoon}
+              />
+            );
+            return (
+              <div key={project.slug} className={index % 3 === 1 ? "md:mt-16" : ""}>
+                {project.comingSoon ? (
+                  tile
+                ) : (
+                  <Link
+                    to="/$slug"
+                    params={{ slug: project.slug }}
+                    className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                  >
+                    {tile}
+                  </Link>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>
